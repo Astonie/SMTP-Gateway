@@ -1,0 +1,64 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 2526,
+    "domain": "smtp-gateway.local",
+    "max_message_bytes": 10485760,
+    "max_recipients": 100,
+    "read_timeout": 30000000000,
+    "write_timeout": 30000000000,
+    "allow_insecure_auth": true
+  },
+  "auth": {
+    "enabled": true,
+    "mechanism": "PLAIN",
+    "users": {
+      "admin": "admin123",
+      "user1": "password1",
+      "relay": "relaypass"
+    }
+  },
+  "tls": {
+    "enabled": false,
+    "cert_file": "",
+    "key_file": "",
+    "min_tls_version": "1.2"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json",
+    "output": "stdout"
+  },
+  "gui": {
+    "enabled": true,
+    "host": "localhost",
+    "port": 8085
+  },
+  "routing": {
+    "default_relay": "smtp://user:pass@smtp.sendgrid.net:587",
+    "routes": {
+      "gmail.com": "smtp://user%40gmail.com:app-password@smtp.gmail.com:587",
+      "yourdomain.com": "smtp://user%40yourdomain.com:password@smtp.provider.com:587",
+      "example.com": "smtps://user:pass@mail.example.com:465"
+    }
+  },
+  "queue": {
+    "enabled": true,
+    "queue_dir": "./queue",
+    "max_retries": 5,
+    "retry_delay": 60000000000,
+    "max_delay": 3600000000000,
+    "processor_interval": 30000000000
+  },
+  "rate_limit": {
+    "enabled": true,
+    "ip_connections_per_minute": 60,
+    "ip_messages_per_hour": 100,
+    "user_messages_per_hour": 500,
+    "user_messages_per_day": 2000,
+    "domain_messages_per_hour": 1000,
+    "global_connections_per_minute": 1000,
+    "global_messages_per_hour": 10000,
+    "cleanup_interval": 3600000000000
+  }
+}

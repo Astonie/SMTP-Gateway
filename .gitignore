@@ -1,0 +1,65 @@
+# .gitignore for SMTP Gateway Project
+
+# Binaries
+*.exe
+*.exe~
+*.out
+cmd.out
+combined-coverage.out
+
+# Go build artifacts
+/bin/
+/dist/
+/coverage/
+coverage
+
+# Test data and logs
+/queue/
+*.log
+*.tmp
+
+# Configuration files with sensitive data
+config-production.json
+config-realworld-test.json
+*.env
+.env
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Python virtual environment (for testing)
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Node modules (if any frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.bak
+*.backup
+*.orig
+
+# Sensitive test files
+test-*auth*.py
+verify-*.py
+*-oauth2-*.py
+*-graph-api.py
